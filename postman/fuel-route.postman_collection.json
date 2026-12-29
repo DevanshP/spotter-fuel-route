@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Spotter fuel route",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. New York to Los Angeles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/route/?start=New+York%2C+NY&finish=Los+Angeles%2C+CA"
+      }
+    },
+    {
+      "name": "2. New York to Los Angeles again (cached)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/route/?start=New+York%2C+NY&finish=Los+Angeles%2C+CA"
+      }
+    },
+    {
+      "name": "3. Chicago to Dallas (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8000/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Dallas, TX\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Short trip, Boston to New York",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/route/?start=Boston%2C+MA&finish=New+York%2C+NY"
+      }
+    },
+    {
+      "name": "5. Error: no road route",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/route/?start=Honolulu%2C+HI&finish=Dallas%2C+TX"
+      }
+    },
+    {
+      "name": "6. Error: missing finish",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8000/api/route/?start=Chicago%2C+IL"
+      }
+    }
+  ]
+}
